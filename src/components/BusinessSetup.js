@@ -32,6 +32,10 @@ export const BusinessSetup = ({ business, onSave }) => {
     onSave(formData);
   };
 
+  const handleTemplateChange = (value) => {
+    setFormData({ ...formData, template: value });
+  };
+
   return (
     <div>
       <div className="mb-6">
@@ -112,54 +116,54 @@ export const BusinessSetup = ({ business, onSave }) => {
           </Label>
           <RadioGroup
             value={formData.template}
-            onValueChange={(value) => setFormData({ ...formData, template: value })}
+            onValueChange={handleTemplateChange}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div
+              <label
+                htmlFor="minimalist"
                 data-testid="template-minimalist"
                 className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-300 ${
                   formData.template === 'minimalist'
                     ? 'border-emerald-600 bg-emerald-50 shadow-lg'
                     : 'border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50'
                 }`}
-                onClick={() => setFormData({ ...formData, template: 'minimalist' })}
               >
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-3 mb-3">
                   <RadioGroupItem value="minimalist" id="minimalist" />
                   <div className="flex-1">
-                    <Label htmlFor="minimalist" className="font-semibold cursor-pointer">
+                    <div className="font-semibold cursor-pointer">
                       Minimalist
-                    </Label>
+                    </div>
                     <p className="text-sm text-gray-600">Desain simpel dan elegan</p>
                   </div>
                 </div>
-                <div className="mt-3 h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+                <div className="h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
                   <div className="text-xs text-gray-500">Clean & Simple</div>
                 </div>
-              </div>
+              </label>
 
-              <div
+              <label
+                htmlFor="colorful"
                 data-testid="template-colorful"
                 className={`border-2 rounded-xl p-4 cursor-pointer transition-all duration-300 ${
                   formData.template === 'colorful'
                     ? 'border-emerald-600 bg-emerald-50 shadow-lg'
                     : 'border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50'
                 }`}
-                onClick={() => setFormData({ ...formData, template: 'colorful' })}
               >
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-3 mb-3">
                   <RadioGroupItem value="colorful" id="colorful" />
                   <div className="flex-1">
-                    <Label htmlFor="colorful" className="font-semibold cursor-pointer">
+                    <div className="font-semibold cursor-pointer">
                       Colorful
-                    </Label>
+                    </div>
                     <p className="text-sm text-gray-600">Warna-warni dan ceria</p>
                   </div>
                 </div>
-                <div className="mt-3 h-20 bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 rounded-lg flex items-center justify-center">
+                <div className="h-20 bg-gradient-to-br from-pink-200 via-purple-200 to-indigo-200 rounded-lg flex items-center justify-center">
                   <div className="text-xs text-purple-700 font-semibold">Vibrant & Fun</div>
                 </div>
-              </div>
+              </label>
             </div>
           </RadioGroup>
         </div>
